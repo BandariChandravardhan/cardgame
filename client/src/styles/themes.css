@@ -1,0 +1,57 @@
+/* Theme tokens.
+   --theme-color is set inline on .app from the theme the host picked (the
+   colour itself lives in server/src/cards/themes.js, one source of truth).
+   Everything here just derives shades from it. */
+
+:root {
+  --bg: #0d1017;
+  --bg-soft: #151a24;
+  --bg-raise: #1c2330;
+  --line: #2a3342;
+  --text: #e8edf5;
+  --muted: #8b98ad;
+  --good: #22c55e;
+  --warn: #f59e0b;
+  --bad: #ef4444;
+
+  /* fallback if the theme colour has not arrived yet */
+  --theme-color: #7c3aed;
+}
+
+.app {
+  --theme-soft: color-mix(in srgb, var(--theme-color) 18%, transparent);
+  --theme-line: color-mix(in srgb, var(--theme-color) 55%, transparent);
+  min-height: 100vh;
+}
+
+/* The card border, name and arena highlight all follow the theme colour. */
+.card {
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--theme-color);
+  background: linear-gradient(180deg, var(--bg-raise), var(--bg-soft));
+}
+
+.card--selected {
+  border-color: var(--theme-color);
+  box-shadow: 0 0 0 2px var(--theme-soft), 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.card__name {
+  color: var(--text);
+}
+
+.stat--arena {
+  background: var(--theme-soft);
+  border-color: var(--theme-line);
+}
+
+.chip--button:hover {
+  border-color: var(--theme-color);
+  color: var(--text);
+}
+
+.btn--primary {
+  background: var(--theme-color);
+  border-color: var(--theme-color);
+  color: #ffffff;
+}
